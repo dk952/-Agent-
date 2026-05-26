@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-ops"
+version = "1.0.0"
+description = "多Agent协同运营自动化系统 — Multi-Agent Collaborative Operations System"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "multi-agent-ops"}]
+
+dependencies = [
+    "streamlit>=1.28.0",
+    "fastapi>=0.104.0",
+    "uvicorn[standard]",
+    "pydantic>=2.0.0",
+    "httpx>=0.25.0",
+    "openai>=1.3.0",
+    "chromadb>=0.4.0",
+    "pandas>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
+    "typer>=0.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/user/multi-agent-ops"
+
+[project.scripts]
+mao-cli = "app.cli.main:app"
+
+[project.entry-points."console_scripts"]
+mao-run = "app.cli.main:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
